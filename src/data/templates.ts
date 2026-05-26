@@ -164,6 +164,7 @@ export const SCHEMAS: Record<string, { name: string; description: string; schema
                 label: 'Approve',
                 requiredPermissions: ['finance:write'],
                 action: 'approve',
+                actionIfDenied: 'disable',
               },
               {
                 id: 'btn-flag',

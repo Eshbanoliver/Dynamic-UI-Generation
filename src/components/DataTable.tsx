@@ -1,6 +1,6 @@
 import React from 'react';
 import * as Icons from 'lucide-react';
-import type { PermissionPolicy, UserContext } from '../types';
+import type { PermissionPolicy, UserContext, DeniedAction } from '../types';
 import { evaluatePermission } from '../utils/evaluator';
 
 interface ColumnDef {
@@ -19,6 +19,7 @@ interface RowActionDef {
   requiredDepartment?: string;
   action: string;
   style?: 'normal' | 'danger';
+  actionIfDenied?: DeniedAction;
 }
 
 interface DataTableProps {
@@ -139,6 +140,7 @@ export const DataTable: React.FC<DataTableProps> = ({
                           requiredPermissions: action.requiredPermissions,
                           requiredSubscription: action.requiredSubscription,
                           requiredDepartment: action.requiredDepartment,
+                          actionIfDenied: action.actionIfDenied,
                         };
 
                         // Evaluate action permissions
