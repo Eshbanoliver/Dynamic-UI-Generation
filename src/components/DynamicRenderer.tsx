@@ -32,7 +32,7 @@ export function compileAuditLogs(schema: ComponentSchema, context: UserContext):
       policy: item.security || {},
     });
 
-    if (item.children) {
+    if (Array.isArray(item.children)) {
       item.children.forEach(traverse);
     }
   }
@@ -63,7 +63,7 @@ export const DynamicRenderer: React.FC<DynamicRendererProps> = ({
       <div className="layout-grid-container">
         {schema.title && <h2 className="section-header">{schema.title}</h2>}
         <div className="grid-grid">
-          {schema.children?.map((child) => {
+          {Array.isArray(schema.children) && schema.children.map((child) => {
             const childSpan = child.gridSpan || 12;
             const gridStyle = {
               gridColumn: `span ${childSpan}`,
@@ -89,7 +89,7 @@ export const DynamicRenderer: React.FC<DynamicRendererProps> = ({
       <div className="layout-flex-container">
         {schema.title && <h2 className="section-header">{schema.title}</h2>}
         <div className="flex-flex">
-          {schema.children?.map((child) => (
+          {Array.isArray(schema.children) && schema.children.map((child) => (
             <div key={child.id} className="flex-cell">
               <DynamicRenderer
                 schema={child}
