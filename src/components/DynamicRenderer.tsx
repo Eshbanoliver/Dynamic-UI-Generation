@@ -17,8 +17,10 @@ interface DynamicRendererProps {
 // Traverses schema recursively to build static audit logs
 export function compileAuditLogs(schema: ComponentSchema, context: UserContext): AuditLogEntry[] {
   const logs: AuditLogEntry[] = [];
+  if (!schema) return logs;
 
   function traverse(item: ComponentSchema) {
+    if (!item) return;
     const { result, reasons } = evaluatePermission(item.security, context);
     logs.push({
       timestamp: new Date().toLocaleTimeString(),
@@ -45,6 +47,10 @@ export const DynamicRenderer: React.FC<DynamicRendererProps> = ({
   inspectMode,
   onActionTriggered,
 }) => {
+  if (!schema) {
+    return <div className="error-banner">No schema provided.</div>;
+  }
+
   const { result, reasons } = evaluatePermission(schema.security, userContext);
 
   if (result === 'hidden') {

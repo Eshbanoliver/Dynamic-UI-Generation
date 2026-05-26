@@ -119,6 +119,9 @@ const App: React.FC = () => {
     setSchemaText(text);
     try {
       const parsed = JSON.parse(text);
+      if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Schema must be a valid JSON object');
+      }
       setParsedSchema(parsed);
       setSchemaError(null);
     } catch (err: any) {
@@ -129,7 +132,11 @@ const App: React.FC = () => {
   // Schema formatting helper
   const handleFormatSchema = () => {
     try {
-      const formatted = JSON.stringify(JSON.parse(schemaText), null, 2);
+      const parsed = JSON.parse(schemaText);
+      if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Schema must be a valid JSON object');
+      }
+      const formatted = JSON.stringify(parsed, null, 2);
       setSchemaText(formatted);
       setSchemaError(null);
     } catch (err: any) {
