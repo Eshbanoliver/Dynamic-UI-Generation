@@ -3,6 +3,7 @@ import * as Icons from 'lucide-react';
 import type { PermissionPolicy } from '../types';
 
 interface MetricCardProps {
+  id: string;
   title: string;
   value: string;
   change?: string;
@@ -17,6 +18,7 @@ interface MetricCardProps {
 }
 
 export const MetricCard: React.FC<MetricCardProps> = ({
+  id,
   title,
   value,
   change,
@@ -61,7 +63,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
           <Icons.Shield size={12} style={{ marginRight: 4 }} />
           {status.toUpperCase()}
           <span className="tooltip-text">
-            <strong>ID:</strong> {title}<br />
+            <strong>ID:</strong> {id}<br />
             <strong>Policy:</strong> {policy ? JSON.stringify(policy) : 'None'}<br />
             <strong>Status:</strong> {status}<br />
             <strong>Reasons:</strong> {reasons.join(' | ')}

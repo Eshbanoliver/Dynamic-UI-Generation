@@ -3,6 +3,7 @@ import * as Icons from 'lucide-react';
 import type { PermissionPolicy } from '../types';
 
 interface VisualChartProps {
+  id: string;
   title: string;
   labels: string[];
   data: number[];
@@ -15,6 +16,7 @@ interface VisualChartProps {
 }
 
 export const VisualChart: React.FC<VisualChartProps> = ({
+  id,
   title,
   labels,
   data,
@@ -83,7 +85,7 @@ export const VisualChart: React.FC<VisualChartProps> = ({
           <Icons.Shield size={12} style={{ marginRight: 4 }} />
           {status.toUpperCase()}
           <span className="tooltip-text">
-            <strong>ID:</strong> {title}<br />
+            <strong>ID:</strong> {id}<br />
             <strong>Policy:</strong> {policy ? JSON.stringify(policy) : 'None'}<br />
             <strong>Reasons:</strong> {reasons.join(' | ')}
           </span>

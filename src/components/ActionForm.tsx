@@ -11,6 +11,7 @@ interface FormField {
 }
 
 interface ActionFormProps {
+  id: string;
   title: string;
   fields: FormField[];
   submitLabel?: string;
@@ -23,6 +24,7 @@ interface ActionFormProps {
 }
 
 export const ActionForm: React.FC<ActionFormProps> = ({
+  id,
   title,
   fields,
   submitLabel = 'Submit',
@@ -63,7 +65,7 @@ export const ActionForm: React.FC<ActionFormProps> = ({
           <Icons.Shield size={12} style={{ marginRight: 4 }} />
           {status.toUpperCase()}
           <span className="tooltip-text">
-            <strong>ID:</strong> {title}<br />
+            <strong>ID:</strong> {id}<br />
             <strong>Policy:</strong> {policy ? JSON.stringify(policy) : 'None'}<br />
             <strong>Reasons:</strong> {reasons.join(' | ')}
           </span>

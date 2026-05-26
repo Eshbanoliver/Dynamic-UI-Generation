@@ -3,6 +3,7 @@ import * as Icons from 'lucide-react';
 import type { PermissionPolicy } from '../types';
 
 interface ActionButtonProps {
+  id: string;
   title: string;
   actionType: string;
   styleType?: 'primary' | 'secondary' | 'danger';
@@ -14,6 +15,7 @@ interface ActionButtonProps {
 }
 
 export const ActionButton: React.FC<ActionButtonProps> = ({
+  id,
   title,
   actionType,
   styleType = 'primary',
@@ -41,7 +43,7 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
           <Icons.Shield size={12} style={{ marginRight: 4 }} />
           {status.toUpperCase()}
           <span className="tooltip-text">
-            <strong>ID:</strong> {title}<br />
+            <strong>ID:</strong> {id}<br />
             <strong>Policy:</strong> {policy ? JSON.stringify(policy) : 'None'}<br />
             <strong>Reasons:</strong> {reasons.join(' | ')}
           </span>

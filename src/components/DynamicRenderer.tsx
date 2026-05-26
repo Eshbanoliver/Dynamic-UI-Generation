@@ -111,6 +111,7 @@ export const DynamicRenderer: React.FC<DynamicRendererProps> = ({
     case 'metric-card':
       return (
         <MetricCard
+          id={schema.id}
           title={schema.title || ''}
           value={props.value || ''}
           change={props.change}
@@ -128,6 +129,7 @@ export const DynamicRenderer: React.FC<DynamicRendererProps> = ({
     case 'data-table':
       return (
         <DataTable
+          id={schema.id}
           title={schema.title || ''}
           columns={props.columns || []}
           data={props.data || []}
@@ -144,6 +146,7 @@ export const DynamicRenderer: React.FC<DynamicRendererProps> = ({
     case 'action-form':
       return (
         <ActionForm
+          id={schema.id}
           title={schema.title || ''}
           fields={props.fields || []}
           submitLabel={props.submitLabel}
@@ -160,6 +163,7 @@ export const DynamicRenderer: React.FC<DynamicRendererProps> = ({
     case 'chart-line':
       return (
         <VisualChart
+          id={schema.id}
           title={schema.title || ''}
           labels={props.labels || []}
           data={props.data || []}
@@ -175,6 +179,7 @@ export const DynamicRenderer: React.FC<DynamicRendererProps> = ({
     case 'action-button':
       return (
         <ActionButton
+          id={schema.id}
           title={props.label || schema.title || 'Execute'}
           actionType={props.actionType || schema.id}
           styleType={props.styleType}

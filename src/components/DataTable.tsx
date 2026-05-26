@@ -22,6 +22,7 @@ interface RowActionDef {
 }
 
 interface DataTableProps {
+  id: string;
   title: string;
   columns: ColumnDef[];
   data: any[];
@@ -35,6 +36,7 @@ interface DataTableProps {
 }
 
 export const DataTable: React.FC<DataTableProps> = ({
+  id,
   title,
   columns,
   data,
@@ -60,7 +62,7 @@ export const DataTable: React.FC<DataTableProps> = ({
           <Icons.Shield size={12} style={{ marginRight: 4 }} />
           {status.toUpperCase()}
           <span className="tooltip-text">
-            <strong>ID:</strong> {title}<br />
+            <strong>ID:</strong> {id}<br />
             <strong>Policy:</strong> {policy ? JSON.stringify(policy) : 'None'}<br />
             <strong>Reasons:</strong> {reasons.join(' | ')}
           </span>
