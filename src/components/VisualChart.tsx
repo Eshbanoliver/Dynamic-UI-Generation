@@ -46,6 +46,12 @@ export const VisualChart: React.FC<VisualChartProps> = ({
 
   // Generate SVG Points for Line Chart
   const getLinePoints = () => {
+    if (displayData.length <= 1) {
+      const x = paddingLeft + usableWidth / 2;
+      const val = displayData[0] || 0;
+      const y = chartHeight - paddingBottom - (val / maxVal) * usableHeight;
+      return `${x},${y}`;
+    }
     return displayData
       .map((val, idx) => {
         const x = paddingLeft + (idx / (displayData.length - 1)) * usableWidth;
@@ -61,7 +67,7 @@ export const VisualChart: React.FC<VisualChartProps> = ({
     if (!points) return '';
     const startX = paddingLeft;
     const startY = chartHeight - paddingBottom;
-    const endX = paddingLeft + usableWidth;
+    const endX = chartWidth - paddingRight;
     return `M ${startX} ${startY} L ${points} L ${endX} ${startY} Z`;
   };
 
@@ -140,7 +146,9 @@ export const VisualChart: React.FC<VisualChartProps> = ({
                 <polyline points={getLinePoints()} fill="none" stroke={color} strokeWidth="2.5" />
                 {/* Data points */}
                 {displayData.map((val, idx) => {
-                  const x = paddingLeft + (idx / (displayData.length - 1)) * usableWidth;
+                  const x = displayData.length <= 1
+                    ? paddingLeft + usableWidth / 2
+                    : paddingLeft + (idx / (displayData.length - 1)) * usableWidth;
                   const y = chartHeight - paddingBottom - (val / maxVal) * usableHeight;
                   return (
                     <circle
@@ -183,7 +191,9 @@ export const VisualChart: React.FC<VisualChartProps> = ({
 
             {/* X-axis labels */}
             {labels.map((lbl, idx) => {
-              const x = paddingLeft + (idx / (labels.length - 1)) * usableWidth;
+              const x = labels.length <= 1
+                ? paddingLeft + usableWidth / 2
+                : paddingLeft + (idx / (labels.length - 1)) * usableWidth;
               const y = chartHeight - paddingBottom + 16;
               return (
                 <text key={idx} x={x} y={y} textAnchor="middle" className="chart-axis-text">
